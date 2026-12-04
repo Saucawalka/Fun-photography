@@ -1,0 +1,872 @@
+[
+ {
+  "folder": "six-months-twins",
+  "title": "Six months, twins",
+  "category": "Babies & Birthdays",
+  "description": "A six-month milestone set for twin boys, with name boards and toys.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 1079,
+    "height": 1008,
+    "featured": false
+   },
+   {
+    "file": "02.jpg",
+    "width": 1080,
+    "height": 1008,
+    "featured": true
+   },
+   {
+    "file": "03.jpg",
+    "width": 1079,
+    "height": 1008,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "six-months-balloons",
+  "title": "Six months, balloons and bears",
+  "category": "Babies & Birthdays",
+  "description": "A six-month milestone shoot with a cream balloon arch and soft toys.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 720,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "02.jpg",
+    "width": 720,
+    "height": 1080,
+    "featured": true
+   }
+  ]
+ },
+ {
+  "folder": "themed-baby-sets",
+  "title": "Themed baby sets",
+  "category": "Babies & Birthdays",
+  "description": "Fully styled themed sets: a purple ride-on swing and a little salon.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 1040,
+    "height": 1280,
+    "featured": true
+   },
+   {
+    "file": "02.jpg",
+    "width": 1080,
+    "height": 846,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "newborn-twins",
+  "title": "Newborn twins",
+  "category": "Babies & Birthdays",
+  "description": "Newborn twins in pink knitted hats, wrapped and posed in a basket.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 1080,
+    "height": 720,
+    "featured": false
+   },
+   {
+    "file": "02.jpg",
+    "width": 1080,
+    "height": 720,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 720,
+    "height": 1080,
+    "featured": true
+   },
+   {
+    "file": "04.jpg",
+    "width": 720,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "05.jpg",
+    "width": 720,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "06.jpg",
+    "width": 786,
+    "height": 1080,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "half-birthday-bears",
+  "title": "Half-birthday, bears and deer",
+  "category": "Babies & Birthdays",
+  "description": "A half-birthday set with a woodland backdrop and a denim jacket.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 1080,
+    "height": 1126,
+    "featured": false
+   },
+   {
+    "file": "02.jpg",
+    "width": 1080,
+    "height": 1126,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 1080,
+    "height": 1127,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "half-birthday-arch",
+  "title": "Half-birthday, white arch",
+  "category": "Babies & Birthdays",
+  "description": "A half-birthday shoot with a white arch, balloons and a glowing 1/2.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 1080,
+    "height": 1126,
+    "featured": false
+   },
+   {
+    "file": "02.jpg",
+    "width": 1080,
+    "height": 1126,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "half-birthday-rainbow",
+  "title": "Half-birthday, rainbow and teddy sets",
+  "category": "Babies & Birthdays",
+  "description": "Half-birthday portraits on rainbow, moon and teddy bear sets.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 1122,
+    "height": 1402,
+    "featured": false
+   },
+   {
+    "file": "02.jpg",
+    "width": 1122,
+    "height": 1402,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 1086,
+    "height": 1448,
+    "featured": false
+   },
+   {
+    "file": "04.jpg",
+    "width": 1024,
+    "height": 1224,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "convocation",
+  "title": "Convocation portraits",
+  "category": "Graduation & Milestones",
+  "description": "Graduation gowns, caps and scrolls on bold studio colours.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 1191,
+    "height": 1600,
+    "featured": true
+   },
+   {
+    "file": "02.jpg",
+    "width": 1064,
+    "height": 1600,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 1064,
+    "height": 1600,
+    "featured": false
+   },
+   {
+    "file": "04.jpg",
+    "width": 1192,
+    "height": 1600,
+    "featured": false
+   },
+   {
+    "file": "05.jpg",
+    "width": 1279,
+    "height": 1600,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "call-to-bar",
+  "title": "Call to bar",
+  "category": "Graduation & Milestones",
+  "description": "A call-to-bar portrait session with wig, gown and law books.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 1181,
+    "height": 1600,
+    "featured": true
+   },
+   {
+    "file": "02.jpg",
+    "width": 1200,
+    "height": 1600,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 1200,
+    "height": 1600,
+    "featured": false
+   },
+   {
+    "file": "04.jpg",
+    "width": 1200,
+    "height": 1600,
+    "featured": false
+   },
+   {
+    "file": "05.jpg",
+    "width": 1086,
+    "height": 1448,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "nysc",
+  "title": "NYSC passing out",
+  "category": "Graduation & Milestones",
+  "description": "Service year portraits in NYSC uniform at the camp.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 810,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "02.jpg",
+    "width": 810,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 810,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "04.jpg",
+    "width": 810,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "05.jpg",
+    "width": 810,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "06.jpg",
+    "width": 810,
+    "height": 1080,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "career-portraits",
+  "title": "Career portraits",
+  "category": "Graduation & Milestones",
+  "description": "Career and professional portraits, from suits to site-ready gear.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 810,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "02.jpg",
+    "width": 810,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 810,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "04.jpg",
+    "width": 810,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "05.jpg",
+    "width": 810,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "06.jpg",
+    "width": 810,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "07.jpg",
+    "width": 810,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "08.jpg",
+    "width": 756,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "09.jpg",
+    "width": 810,
+    "height": 1080,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "pink-gele",
+  "title": "Pink gele portraits",
+  "category": "Portraits",
+  "description": "Portraits in a pink gele and lace.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 946,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "02.jpg",
+    "width": 946,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 796,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "04.jpg",
+    "width": 946,
+    "height": 1080,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "blue-lace-gele",
+  "title": "Blue lace and gele",
+  "category": "Portraits",
+  "description": "Portraits in blue lace with a patterned gele by a window.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 936,
+    "height": 1080,
+    "featured": true
+   },
+   {
+    "file": "02.jpg",
+    "width": 936,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 936,
+    "height": 1080,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "orange-gele",
+  "title": "Orange gele portraits",
+  "category": "Portraits",
+  "description": "Orange gele portraits against blue and gold backdrops.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 1271,
+    "height": 1600,
+    "featured": true
+   },
+   {
+    "file": "02.jpg",
+    "width": 1391,
+    "height": 1600,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 1242,
+    "height": 1600,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "cream-arch-studio",
+  "title": "Cream arch studio",
+  "category": "Portraits",
+  "description": "Studio portraits in our cream arch set, in red lace, blue print and white.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": true
+   },
+   {
+    "file": "02.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "04.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "05.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "06.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "07.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "08.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "palm-leaves",
+  "title": "Palm leaves",
+  "category": "Portraits",
+  "description": "Outdoor portraits among palm leaves.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 1281,
+    "height": 1600,
+    "featured": false
+   },
+   {
+    "file": "02.jpg",
+    "width": 1274,
+    "height": 1600,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "bantu-knots-denim",
+  "title": "Bantu knots and denim",
+  "category": "Fashion & Beauty",
+  "description": "A styled shoot with bantu knots, a halter top and a beaded bag.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 950,
+    "height": 1280,
+    "featured": true
+   },
+   {
+    "file": "02.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 966,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "04.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "05.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "06.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "07.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "08.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "09.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "10.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "pink-swing",
+  "title": "Pink swing",
+  "category": "Fashion & Beauty",
+  "description": "A styled shoot with a hanging swing and bright pink.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 1200,
+    "height": 1600,
+    "featured": false
+   },
+   {
+    "file": "02.jpg",
+    "width": 1200,
+    "height": 1600,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 1200,
+    "height": 1600,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "blonde-pink-arches",
+  "title": "Blonde curls, pink arches",
+  "category": "Fashion & Beauty",
+  "description": "Fashion portraits against pink arches.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 1200,
+    "height": 1600,
+    "featured": true
+   },
+   {
+    "file": "02.jpg",
+    "width": 1059,
+    "height": 1600,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 1306,
+    "height": 1600,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "blonde-lounge",
+  "title": "Blonde curls, white lounge",
+  "category": "Fashion & Beauty",
+  "description": "Fashion portraits in a white lounge with a cake.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 1200,
+    "height": 1600,
+    "featured": false
+   },
+   {
+    "file": "02.jpg",
+    "width": 1200,
+    "height": 1600,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 1200,
+    "height": 1600,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "pink-turban",
+  "title": "Pink turban beauty",
+  "category": "Fashion & Beauty",
+  "description": "Beauty portraits with a pink turban and soft makeup.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 810,
+    "height": 1080,
+    "featured": false
+   },
+   {
+    "file": "02.jpg",
+    "width": 810,
+    "height": 1080,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "blue-wedding",
+  "title": "Blue wedding portraits",
+  "category": "Couples & Weddings",
+  "description": "A couple in matching light blue against a flower wall, with rings and henna details.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": true
+   },
+   {
+    "file": "02.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "04.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "05.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "06.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "07.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "08.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "09.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "10.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "11.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "12.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "13.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "14.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "15.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "northern-wedding",
+  "title": "White and gold wedding portraits",
+  "category": "Couples & Weddings",
+  "description": "A couple in white agbada and gold lace for their wedding day.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "02.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "03.jpg",
+    "width": 884,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "04.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "05.jpg",
+    "width": 914,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "06.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "07.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "08.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   },
+   {
+    "file": "09.jpg",
+    "width": 960,
+    "height": 1280,
+    "featured": false
+   }
+  ]
+ },
+ {
+  "folder": "framed-prints",
+  "title": "Framed prints and photobook",
+  "category": "Prints & Photobooks",
+  "description": "Framed prints and a printed photobook of favourite pictures.",
+  "media": [
+   {
+    "file": "01.jpg",
+    "width": 1600,
+    "height": 1200,
+    "featured": false
+   }
+  ]
+ }
+]
