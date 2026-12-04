@@ -5,10 +5,24 @@ import { useMeta } from '../lib/hooks';
 import { imageUrl } from '../lib/media';
 
 // To change the About page wording, edit the text below.
+const TIMELINE = [
+  ['2014', 'Starts learning photography'],
+  ['2016', 'Completes her training in December'],
+  ['2017–2018', 'Photo editor in a photo lab, with hands-on studio experience'],
+  ['2019–2023', 'Furthers her education'],
+  ['2023', 'Starts out as a mobile photographer: portraits and framing'],
+  ['Today', 'Professional photographer and founder of Fun Photography World'],
+];
+
 const STORY = [
-  'Funex began learning photography in 2014 and finished her training in December 2016. She then worked as a photo editor in a photo lab and gained hands-on experience in a photography studio.',
-  'After furthering her education from 2019 to 2023, she started out as a mobile photographer in 2023, specialising in portraits and framing. With passion, consistency and very little equipment, it grew into Fun Photography World.',
-  'Today she is a professional photographer with bigger dreams, and a simple aim: to capture beautiful moments and turn them into timeless memories.',
+  'Every great journey begins with a dream, a passion, and the courage to take the first step.',
+  'The story of the CEO and founder of Fun Photography World began in 2014, when she started learning the art of photography. Her learning journey continued until December 2016, when she had gained the foundational skills and knowledge needed to pursue her passion.',
+  'After completing her training, she began working as a photo editor in a photo lab, while also gaining practical experience working in a photography studio. She spent two years building her skills, gaining experience, and understanding the art of capturing and creating beautiful memories.',
+  'In 2019, she decided to further her education, embarking on an academic journey that lasted until 2023. Even while pursuing her education, her passion for photography remained alive.',
+  'After completing her studies, she began her photography journey as a mobile photographer, specializing in portrait photography and framing. What started with a passion, determination, and the little resources available gradually grew into something bigger.',
+  'Today, that journey has taken another beautiful turn. From learning photography, working as an editor, gaining studio experience, pursuing education, and starting out as a mobile photographer, she has now upgraded into a professional photographer.',
+  'Fun Photography World is more than just a photography brand; it is a story of growth, passion, consistency, courage, and the willingness to evolve.',
+  'And this is only the beginning. Her journey continues, with bigger dreams, greater creativity, and a vision to capture beautiful moments and turn them into timeless memories.',
 ];
 
 const APPROACH = [
@@ -23,7 +37,7 @@ const PROMISE = [
   ['Preserve', 'Something to keep: framed prints and photobooks that last beyond the phone screen.'],
 ];
 
-const DESCRIPTION = 'Meet Funex (Ishola Taiwo), the photographer behind Fun Photography World. Based in Ibadan and shooting in Lagos and across Nigeria.';
+const DESCRIPTION = 'Meet Funex (Ishola Taiwo), the photographer behind Fun Photography World. Based in Ibadan and travelling across Nigeria.';
 
 export default function About() {
   const { settings: s } = useApp();
@@ -56,17 +70,28 @@ export default function About() {
             <p>She&apos;s based in Ibadan and travels for shoots across most states in Nigeria, especially Lagos. Her work covers babies and birthdays, graduations and call to bar, portraits, fashion and weddings.</p>
           </div>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link className="btn-primary" to="/booking">See prices and book</Link>
-            <Link className="btn-quiet" to="/gallery">View our work</Link>
+            <Link className="btn-primary" to="/booking">Book a session</Link>
+            <Link className="btn-quiet" to="/">View the portfolio</Link>
           </div>
         </header>
         {s.portraitUrl && <img src={imageUrl(s.portraitUrl, 800)} alt="Portrait of Ishola Taiwo, known as Funex" className="w-full rounded-md object-cover" />}
       </div>
 
-      <section aria-labelledby="story" className="wrap max-w-3xl pt-16">
+      <section aria-labelledby="story" className="wrap pt-20">
         <h2 id="story">The story behind Fun Photography World</h2>
-        <div className="mt-5 space-y-4 text-lg">
-          {STORY.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <div className="mt-8 grid items-start gap-12 lg:grid-cols-[1fr_1.4fr]">
+          <ol className="border-l-2 border-cyan">
+            {TIMELINE.map(([year, event]) => (
+              <li key={year} className="relative pb-7 pl-6 last:pb-0">
+                <span aria-hidden="true" className="absolute -left-[7px] top-2 size-3 rounded-full bg-cyan" />
+                <p className="font-display text-2xl font-bold text-cyan">{year}</p>
+                <p>{event}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="max-w-prose space-y-4">
+            {STORY.map((paragraph, i) => <p key={paragraph} className={i === 0 ? 'font-display text-2xl font-semibold leading-snug' : ''}>{paragraph}</p>)}
+          </div>
         </div>
       </section>
 
@@ -74,14 +99,14 @@ export default function About() {
         <h2 id="approach">Approach and style</h2>
         <p className="mt-2 text-lg text-muted">Every session is planned around the occasion and the people in it.</p>
         <ul className="mt-8 grid gap-8 md:grid-cols-3">
-          {APPROACH.map(([title, text]) => <li key={title} className="border-t-4 border-gold pt-4"><h3>{title}</h3><p className="mt-2">{text}</p></li>)}
+          {APPROACH.map(([title, text]) => <li key={title} className="border-t-4 border-cyan pt-4"><h3>{title}</h3><p className="mt-2">{text}</p></li>)}
         </ul>
       </section>
 
       <section aria-labelledby="promise" className="mt-20 bg-deep py-14 text-white">
         <div className="wrap">
           <h2 id="promise">Capture, create, preserve</h2>
-          <p className="mt-2 text-lg text-muted">The three words under the Fun Photography World name describe what every shoot is for.</p>
+          <p className="mt-2 text-lg text-mist">The three words under the Fun Photography World name describe what every shoot is for.</p>
           <ul className="mt-8 grid gap-8 md:grid-cols-3">
             {PROMISE.map(([title, text]) => <li key={title}><h3 className="!text-3xl text-amber">{title}</h3><p className="mt-2">{text}</p></li>)}
           </ul>
@@ -90,14 +115,14 @@ export default function About() {
 
       <div className="wrap grid gap-10 pt-16 md:grid-cols-2">
         {achievements.length > 0 && (
-          <section aria-labelledby="ach"><h2 id="ach">Achievements</h2><ul className="mt-3 list-disc space-y-1 pl-5 marker:text-gold">{achievements.map((a) => <li key={a}>{a}</li>)}</ul></section>
+          <section aria-labelledby="ach"><h2 id="ach">Achievements</h2><ul className="mt-3 list-disc space-y-1 pl-5 marker:text-cyan">{achievements.map((a) => <li key={a}>{a}</li>)}</ul></section>
         )}
         <section aria-labelledby="contact">
           <h2 id="contact">Contact Funex</h2>
           <address className="mt-3 space-y-1 not-italic">
             {email && <p>Email: <a className="link" href={`mailto:${email}`}>{email}</a></p>}
             {s.phone && <p>Phone: <a className="link" href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</a></p>}
-            <p>Based in Ibadan. Shooting in Lagos too.</p>
+            <p>Based in Ibadan, Nigeria</p>
           </address>
           <Link className="btn-quiet mt-5" to="/enquiry">Send an enquiry</Link>
         </section>
