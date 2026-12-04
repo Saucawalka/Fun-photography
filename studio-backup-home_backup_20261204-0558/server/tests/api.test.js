@@ -1,0 +1,245 @@
+const path = require('path');
+const os = require('os');
+// SQLite keeps the tests self-contained; set TEST_DATABASE_URL to run them against PostgreSQL.
+// WARNING: the target database is wiped.
+process.env.DATABASE_URL = process.env.TEST_DATABASE_URL || `sqlite:${path.join(os.tmpdir(), `studio-test-${process.pid}.sqlite`)}`;
+process.env.CLOUDINARY_CLOUD_NAME = 'demo';
+process.env.CLOUDINARY_API_KEY = 'key';
+process.env.CLOUDINARY_API_SECRET = 'secret';
+process.env.SMTP_URL = '';
+
+const http = require('http');
+const bcrypt = require('bcrypt');
+const request = require('supertest');
+const { io: connect } = require('socket.io-client');
+const app = require('../src/app');
+const createSockets = require('../src/sockets');
+const media = require('../src/services/media');
+const { db, User, Slot } = require('../src/models');
+
+const api = request(app);
+const PASSWORD = 'correct-horse-battery';
+const auth = (token) => ({ Authorization: `Bearer ${token}` });
+const inDays = (days, hour = 9) => {
+  const d = new Date(Date.now() + days * 86400000);
+  d.setUTCHours(hour, 0, 0, 0);
+  return d.toISOString();
+};
+let admin; let ada; let bo; let type; let longType; let server; let io; let url;
+
+const register = async (name, email) => (await api.post('/api/auth/register').send({ name, email, password: PASSWORD }).expect(201)).body;
+const addSlot = async (startsAt) => {
+  await api.post('/api/admin/slots').set(auth(admin)).send({ startsAt: [startsAt] }).expect(201);
+  return (await Slot.findOne({ where: { startsAt: new Date(startsAt) } })).id;
+};
+const book = (token, slotId, sessionTypeId = type.id) => api.post('/api/bookings').set(auth(token)).send({ slotId, sessionTypeId });
+
+beforeAll(async () => {
+  await db.sync({ force: true });
+  await User.create({ name: 'Owner', email: 'owner@test.dev', role: 'admin', passwordHash: await bcrypt.hash(PASSWORD, 4) });
+  admin = (await api.post('/api/auth/admin/login').send({ email: 'owner@test.dev', password: PASSWORD })).body.token;
+  ada = await register('Ada Obi', 'ada@test.dev');
+  bo = await register('Bo Chen', 'bo@test.dev');
+  const make = async (name, durationMinutes) => (await api.post('/api/admin/session-types').set(auth(admin))
+    .send({ name, durationMinutes, price: 100, currency: 'ngn' }).expect(201)).body;
+  type = await make('Portrait', 60);
+  longType = await make('Wedding', 600);
+  server = http.createServer(app);
+  io = createSockets(server);
+  await new Promise((r) => server.listen(0, r));
+  url = `http://localhost:${server.address().port}`;
+});
+
+afterAll(async () => {
+  await new Promise((r) => io.close(r));
+  await db.close();
+});
+
+describe('authentication', () => {
+  test('stores a bcrypt hash and never returns it', async () => {
+    const row = await User.findOne({ where: { email: 'ada@test.dev' } });
+    expect(row.passwordHash).toMatch(/^\$2[aby]\$/);
+    expect(JSON.stringify(ada)).not.toContain('passwordHash');
+  });
+  test('ignores a role sent at registration', async () => {
+    const res = await api.post('/api/auth/register').send({ name: 'Sly', email: 'sly@test.dev', password: PASSWORD, role: 'admin' });
+    expect(res.body.user.role).toBe('customer');
+  });
+  test('rejects weak passwords and wrong credentials', async () => {
+    await api.post('/api/auth/register').send({ name: 'Weak', email: 'w@test.dev', password: 'short' }).expect(400);
+    await api.post('/api/auth/login').send({ email: 'ada@test.dev', password: 'nope' }).expect(401);
+  });
+  test('keeps customers out of the admin API', async () => {
+    await api.post('/api/auth/admin/login').send({ email: 'ada@test.dev', password: PASSWORD }).expect(401);
+    for (const p of ['analytics', 'bookings', 'users', 'enquiries', 'chats']) {
+      await api.get(`/api/admin/${p}`).expect(401);
+      await api.get(`/api/admin/${p}`).set(auth(ada.token)).expect(403);
+    }
+    await api.get('/api/admin/analytics').set(auth('forged.token.value')).expect(401);
+  });
+  test('sign-out revokes the token', async () => {
+    const temp = await register('Temp', 'temp@test.dev');
+    await api.post('/api/auth/logout').set(auth(temp.token)).expect(204);
+    await api.get('/api/auth/me').set(auth(temp.token)).expect(401);
+  });
+  test('a disabled account loses access at once', async () => {
+    const temp = await register('Blocked', 'blocked@test.dev');
+    await api.patch(`/api/admin/users/${temp.user.id}`).set(auth(admin)).send({ disabled: true }).expect(200);
+    await api.get('/api/auth/me').set(auth(temp.token)).expect(401);
+  });
+});
+
+describe('booking', () => {
+  test('only one of two simultaneous requests gets a time', async () => {
+    const slot = await addSlot(inDays(3));
+    const results = await Promise.all([book(ada.token, slot), book(bo.token, slot)]);
+    expect(results.map((r) => r.status).sort()).toEqual([201, 409]);
+  });
+  test('a long session blocks overlapping times', async () => {
+    const nine = await addSlot(inDays(5, 9));
+    const one = await addSlot(inDays(5, 13));
+    await book(ada.token, nine, longType.id).expect(201);
+    await book(bo.token, one).expect(409);
+    const open = (await api.get(`/api/availability?sessionTypeId=${type.id}`)).body.map((s) => s.id);
+    expect(open).not.toContain(one);
+  });
+  test('cancelling frees the time; another customer cannot cancel it', async () => {
+    const slot = await addSlot(inDays(7));
+    const { body } = await book(ada.token, slot).expect(201);
+    await api.post(`/api/bookings/${body.id}/cancel`).set(auth(bo.token)).expect(404);
+    await api.post(`/api/bookings/${body.id}/cancel`).set(auth(ada.token)).expect(200);
+    await book(bo.token, slot).expect(201);
+  });
+  test('owner can reschedule, and private notes stay private', async () => {
+    const first = await addSlot(inDays(9));
+    const second = await addSlot(inDays(10));
+    const { body } = await book(ada.token, first).expect(201);
+    await api.patch(`/api/admin/bookings/${body.id}`).set(auth(admin)).send({ slotId: second, status: 'confirmed', adminNotes: 'secret' }).expect(200);
+    expect((await Slot.findByPk(first)).status).toBe('open');
+    expect((await Slot.findByPk(second)).status).toBe('booked');
+    const mine = (await api.get('/api/bookings').set(auth(ada.token))).body;
+    expect(JSON.stringify(mine)).not.toContain('secret');
+    await api.patch(`/api/admin/bookings/${body.id}`).set(auth(admin)).send({ status: 'completed' }).expect(400);
+    await api.delete(`/api/admin/slots/${second}`).set(auth(admin)).expect(409);
+    await api.delete(`/api/admin/bookings/${body.id}`).set(auth(admin)).expect(204);
+    expect((await Slot.findByPk(second)).status).toBe('open');
+  });
+  test('a booking notifies the owner', async () => {
+    const res = await api.get('/api/notifications').set(auth(admin)).expect(200);
+    expect(res.body.items.some((n) => n.type === 'booking')).toBe(true);
+  });
+});
+
+describe('reviews and comments', () => {
+  let bookingId; let reviewId;
+  beforeAll(async () => {
+    const slot = await addSlot(inDays(12));
+    bookingId = (await book(ada.token, slot)).body.id;
+  });
+  const post = (token) => api.post('/api/reviews').set(auth(token)).send({ bookingId, rating: 5, comment: 'A really lovely session.' });
+
+  test('only completed work can be reviewed, once, by its customer', async () => {
+    await post(ada.token).expect(403);
+    const { Booking } = require('../src/models');
+    await Booking.update({ startsAt: new Date(Date.now() - 86400000), status: 'completed' }, { where: { id: bookingId } });
+    await post(bo.token).expect(403);
+    reviewId = (await post(ada.token).expect(201)).body.id;
+    await post(ada.token).expect(409);
+  });
+  test('reviews are hidden until approved; star ratings cannot be altered', async () => {
+    expect((await api.get('/api/reviews')).body.count).toBe(0);
+    await api.patch(`/api/admin/reviews/${reviewId}`).set(auth(admin)).send({ status: 'approved', rating: 1, ownerReply: 'Thank you!' }).expect(200);
+    const pub = (await api.get('/api/reviews')).body;
+    expect(pub).toMatchObject({ count: 1, average: 5 });
+    expect(pub.reviews[0].author).toBe('Ada O.');
+    expect(JSON.stringify(pub)).not.toContain('ada@test.dev');
+  });
+  test('comments need approval', async () => {
+    const item = (await api.post('/api/admin/portfolio').set(auth(admin))
+      .send({ title: 'One', category: 'Events', altText: 'A stage', mediaType: 'image', url: 'https://example.com/a.jpg' }).expect(201)).body;
+    const c = (await api.post(`/api/portfolio/${item.id}/comments`).set(auth(bo.token)).send({ body: 'Beautiful' }).expect(201)).body;
+    expect((await api.get(`/api/portfolio/${item.id}/comments`)).body).toHaveLength(0);
+    await api.patch(`/api/admin/comments/${c.id}`).set(auth(admin)).send({ status: 'approved' }).expect(200);
+    expect((await api.get(`/api/portfolio/${item.id}/comments`)).body).toHaveLength(1);
+  });
+});
+
+describe('portfolio and media', () => {
+  test('hides unpublished work and rejects unsafe addresses', async () => {
+    const base = { title: 'Draft', category: 'Events', altText: 'x', mediaType: 'image', published: false };
+    await api.post('/api/admin/portfolio').set(auth(admin)).send({ ...base, url: 'javascript:alert(1)' }).expect(400);
+    await api.post('/api/admin/portfolio').set(auth(admin)).send({ ...base, url: '//evil.example/x.jpg' }).expect(400);
+    const item = (await api.post('/api/admin/portfolio').set(auth(admin)).send({ ...base, url: 'https://example.com/d.jpg' }).expect(201)).body;
+    expect((await api.get('/api/portfolio')).body.map((i) => i.id)).not.toContain(item.id);
+    await api.patch(`/api/admin/portfolio/${item.id}`).set(auth(admin)).send({ title: 'Renamed' }).expect(200);
+    await api.delete(`/api/admin/portfolio/${item.id}`).set(auth(admin)).expect(204);
+  });
+  test('signs uploads without exposing the secret and verifies the result', async () => {
+    const res = await api.post('/api/admin/media/sign').set(auth(admin)).send({ resourceType: 'image' }).expect(200);
+    expect(res.body.fields.signature).toBeTruthy();
+    expect(JSON.stringify(res.body)).not.toContain('"secret"');
+    const publicId = res.body.fields.public_id;
+    const signature = media.cloudinary.utils.api_sign_request({ public_id: publicId, version: 12 }, 'secret');
+    const send = (sig) => api.post('/api/admin/portfolio').set(auth(admin))
+      .send({ title: 'Up', category: 'Events', altText: 'x', mediaType: 'image', upload: { publicId, version: 12, signature: sig, format: 'jpg' } });
+    await send('0'.repeat(40)).expect(400);
+    const ok = await send(signature).expect(201);
+    expect(ok.body.url).toContain(`/demo/image/upload/v12/${publicId}.jpg`);
+  });
+});
+
+describe('enquiries, settings and analytics', () => {
+  test('validates, stores, and lets the owner reply', async () => {
+    const data = { name: 'Ada Obi', email: 'ada@test.dev', subject: 'Prices', message: 'What do you charge for events?' };
+    await api.post('/api/enquiries').send({ ...data, email: 'bad' }).expect(400);
+    await api.post('/api/enquiries').set(auth(ada.token)).send(data).expect(201);
+    const list = (await api.get('/api/admin/enquiries').set(auth(admin))).body;
+    const reply = await api.post(`/api/admin/enquiries/${list[0].id}/replies`).set(auth(admin)).send({ body: 'Here are our prices.' }).expect(201);
+    expect(reply.body).toMatchObject({ emailed: false, visibleInAccount: true });
+    const mine = (await api.get('/api/my/enquiries').set(auth(ada.token))).body;
+    expect(mine[0].replies[0].body).toBe('Here are our prices.');
+    expect((await api.get('/api/my/enquiries').set(auth(bo.token))).body).toHaveLength(0);
+  });
+  test('owner edits site content; unknown keys are refused', async () => {
+    await api.put('/api/admin/settings').set(auth(admin)).send({ studioName: 'New Name' }).expect(200);
+    expect((await api.get('/api/settings')).body.studioName).toBe('New Name');
+    await api.put('/api/admin/settings').set(auth(admin)).send({ jwtSecret: 'x' }).expect(400);
+  });
+  test('counts page views without storing IP addresses', async () => {
+    await api.post('/api/analytics/view').send({ path: '/portfolio' }).expect(204);
+    const res = await api.get('/api/admin/analytics?days=7').set(auth(admin)).expect(200);
+    expect(res.body.totals.views).toBe(1);
+    expect(res.body.series).toHaveLength(7);
+  });
+});
+
+describe('live chat', () => {
+  const open = (token) => new Promise((resolve, reject) => {
+    const s = connect(url, { auth: { token }, transports: ['websocket'], reconnection: false });
+    s.once('connect', () => resolve(s));
+    s.once('connect_error', reject);
+  });
+
+  test('rejects anonymous sockets', async () => {
+    await expect(open('bad')).rejects.toThrow('unauthorized');
+  });
+  test('delivers to the right people only', async () => {
+    const [o, a, b] = await Promise.all([open(admin), open(ada.token), open(bo.token)]);
+    const leaked = jest.fn();
+    b.on('chat:message', leaked);
+    const received = new Promise((r) => o.once('chat:message', r));
+    // A forged customerId from a customer must be ignored.
+    const ack = await a.emitWithAck('chat:send', { body: 'Hello', customerId: bo.user.id });
+    expect(ack.data.customerId).toBe(ada.user.id);
+    expect((await received).body).toBe('Hello');
+    const back = new Promise((r) => a.once('chat:message', r));
+    await o.emitWithAck('chat:send', { body: 'Hi Ada', customerId: ada.user.id });
+    expect((await back).fromAdmin).toBe(true);
+    await new Promise((r) => setTimeout(r, 100));
+    expect(leaked).not.toHaveBeenCalled();
+    const removed = new Promise((r) => a.once('chat:deleted', r));
+    await api.delete(`/api/admin/messages/${ack.data.id}`).set(auth(admin)).expect(204);
+    expect((await removed).id).toBe(ack.data.id);
+    [o, a, b].forEach((s) => s.close());
+  });
+});

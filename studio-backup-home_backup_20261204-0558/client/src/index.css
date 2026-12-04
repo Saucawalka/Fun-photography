@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  /* Black and gold, matched to the logo (its background is #0b0b0b). */
+  --color-deep: #0b0b0b;    /* header, footer and dark bands */
+  --color-wall: #121212;    /* page background */
+  --color-paper: #1b1a17;   /* cards and forms */
+  --color-ink: #f6f1e4;     /* main text */
+  --color-muted: #bfb6a2;
+  --color-line: #3b3526;
+  --color-gold: #d4af37;    /* buttons, links and highlights */
+  --color-amber: #ecd27a;   /* light gold */
+  --color-mist: #3a3118;    /* gold-tinted background */
+  --color-danger: #ff9a94;
+  --color-ok: #86dca4;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :root { color-scheme: dark; }
+  body { @apply bg-wall text-ink font-sans text-[1.0625rem] leading-relaxed antialiased; }
+  h1, h2, h3 { @apply font-display text-balance; letter-spacing: -0.015em; }
+  h1 { @apply text-4xl font-bold leading-[1.05] sm:text-5xl; }
+  h2 { @apply text-2xl font-semibold leading-tight sm:text-3xl; }
+  h3 { @apply text-xl font-semibold leading-snug; }
+  :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 2px; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .btn, .btn-primary, .btn-amber, .btn-quiet, .btn-danger { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent px-5 py-2 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply bg-gold text-black hover:bg-amber; }
+  .btn-amber { @apply bg-gold text-black hover:bg-amber; }
+  .btn-quiet { @apply border-line bg-paper text-ink hover:border-gold; }
+  .btn-danger { @apply border-line bg-paper text-danger hover:border-danger; }
+  .btn-sm { @apply min-h-9 px-3.5 py-1 text-[0.95rem]; }
+  .input { @apply w-full rounded-lg border border-[#8a8065] bg-paper px-3 py-2.5 text-ink; }
+  .input[aria-invalid="true"] { @apply border-danger; }
+  .panel { @apply rounded-xl border border-line bg-paper p-5 sm:p-6; }
+  .link { @apply font-semibold text-gold underline underline-offset-4; }
+}
+
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 60; }
+.skip-link:focus { top: 0.75rem; }
+
+/* Hero carousel: neighbouring frames spill past the edges of the active one. */
+.reel { position: relative; height: clamp(260px, min(52vw, 100dvh - 28rem), 620px); touch-action: pan-y; }
+.reel-slide {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: min(78vw, 920px); overflow: hidden; border-radius: 6px;
+  background: #000000;
+  transform: translateX(calc(-50% + var(--offset) * (100% + 18px))) scale(var(--scale));
+  opacity: var(--alpha);
+  transition: transform 900ms cubic-bezier(.7, 0, .2, 1), opacity 900ms ease;
+}
+.reel-media { position: absolute; top: 0; left: -8%; width: 116%; max-width: none; height: 100%; object-fit: cover;
+  transform: translateX(calc(var(--offset) * -6%)); transition: transform 900ms cubic-bezier(.7, 0, .2, 1); }
+.reel-band { background: linear-gradient(var(--color-deep) 0 calc(100% - 9rem), transparent calc(100% - 9rem)); }
+
+dialog { border: 1px solid var(--color-line); margin: auto; max-height: 92dvh; color: var(--color-ink); }
+dialog::backdrop { background: rgb(0 0 0 / 0.85); }
+body:has(dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
